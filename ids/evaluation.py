@@ -27,6 +27,7 @@ def batch_random_forest(data: pd.DataFrame, train_fraction=.7):
                                   ("encode", OneHotEncoder(handle_unknown="ignore"))]), cats),
     ])
     model = Pipeline([("prep", prep), ("rf", RandomForestClassifier(n_estimators=100, class_weight="balanced", random_state=42, n_jobs=-1))])
+    X = X.replace([np.inf, -np.inf], np.nan)
     model.fit(x.iloc[:cut], labels.iloc[:cut])
     truth = labels.iloc[cut:]
     pred = model.predict(x.iloc[cut:])
